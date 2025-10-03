@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+
+  <!-- Title and description: what shows in the tab + LinkedIn preview -->
+  <title>Ali Hassn – Flutter Developer Portfolio</title>
+  <meta name="description" content="Portfolio of Ali Hassn, Flutter developer with 3+ years experience building production apps, AR features, and full-stack solutions.">
+
+  <!-- Mobile + theme setup -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Ali Hassn Portfolio">
+  <meta name="theme-color" content="#000000">
+
+  <!-- Icons -->
+  <link rel="apple-touch-icon" href="android-chrome-192x192.png">
+  <link rel="icon" type="image/png" href="favicon32.png" />
+
+  <!-- Manifest -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Base path (Flutter injects this on build) -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <!-- Flutter packages/scripts -->
+  <script type="module" src="./assets/packages/flutter_3d_controller/assets/model-viewer.min.js" defer></script>
+  <script>
+    // The value below is injected by flutter build, do not touch.
+    const serviceWorkerVersion = null;
+  </script>
+  <script src="flutter.js" defer></script>
+
+  <!-- Prevent white flash -->
+  <style>
+    body {
+      background-color: #000;
+      margin: 0;
+      padding: 0;
+      font-family: sans-serif;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Loading screen -->
+  <div id="loading">
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;">
+      <h2 style="color:#eee; margin-bottom:12px;">Loading ALI.dev...</h2>
+      <div style="width:220px; height:6px; background:#333; border-radius:3px; overflow:hidden;">
+        <div id="bar" style="width:0%; height:100%; background:#00bcd4;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Fake progress bar animation
+    let bar = document.getElementById('bar');
+    let width = 0;
+    let interval = setInterval(() => {
+      if (width < 90) {
+        width += 10;
+        bar.style.width = width + '%';
+      } else {
+        clearInterval(interval);
+      }
+    }, 300);
+  </script>
+
+  <script>
+    window.addEventListener('load', function (ev) {
+      _flutter.loader.loadEntrypoint({
+        serviceWorker: {
+          serviceWorkerVersion: serviceWorkerVersion,
+        },
+        onEntrypointLoaded: function (engineInitializer) {
+          engineInitializer.initializeEngine().then(function (appRunner) {
+            // Hide the loader once Flutter takes over
+            document.getElementById('loading').style.display = 'none';
+            appRunner.runApp();
+          });
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
